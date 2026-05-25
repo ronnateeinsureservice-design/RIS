@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShieldAuto — ประกันรถยนต์ออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0F2A4A;
+    --accent: #1E6FFF;
+    --accent-light: #EBF1FF;
+    --surface: #F8F9FB;
+    --border: #E4E8EF;
+    --text: #0F2A4A;
+    --text-muted: #6B7A92;
+    --success: #0CAF60;
+    --warning: #F59E0B;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: #fff;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  h1,h2,h3,h4 { font-family: 'Prompt', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--primary); letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: #fff; border: none; padding: 0.5rem 1.25rem; border-radius: 8px; font-family: 'Sarabun', sans-serif; font-size: 0.9rem; cursor: pointer; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a3d6b 100%);
+    color: #fff;
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(30,111,255,0.3);
+    border: 1px solid rgba(30,111,255,0.5);
+    color: #93BBFF;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.3; margin-bottom: 1rem; }
+  .hero p { font-size: 1.1rem; opacity: 0.75; max-width: 520px; margin: 0 auto 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 0.85rem 2rem; border-radius: var(--radius); font-family: 'Sarabun',sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: #1560e5; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.85rem 2rem; border-radius: var(--radius); font-family: 'Sarabun',sans-serif; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-stats { display: flex; gap: 3rem; justify-content: center; margin-top: 4rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Prompt',sans-serif; font-size: 2rem; font-weight: 600; }
+  .stat-label { font-size: 0.85rem; opacity: 0.6; }
+
+  /* SECTION */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; margin-bottom: 1rem; line-height: 1.3; }
+  .section-sub { color: var(--text-muted); max-width: 480px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 2.5rem; width: fit-content; }
+  .tab { padding: 0.7rem 1.5rem; background: #fff; border: none; cursor: pointer; font-family: 'Sarabun',sans-serif; font-size: 0.9rem; color: var(--text-muted); transition: all 0.2s; border-right: 1px solid var(--border); }
+  .tab:last-child { border-right: none; }
+  .tab.active { background: var(--accent); color: #fff; }
+
+  /* CALCULATOR */
+  .calc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+  .form-group input, .form-group select {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Sarabun',sans-serif;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+    transition: border 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-full { grid-column: 1 / -1; }
+  .calc-result {
+    margin-top: 2rem;
+    padding: 1.75rem;
+    background: var(--accent);
+    border-radius: var(--radius);
+    color: #fff;
+    display: none;
+  }
+  .calc-result.show { display: block; }
+  .result-label { font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.4rem; }
+  .result-price { font-family: 'Prompt',sans-serif; font-size: 2.5rem; font-weight: 600; }
+  .result-note { font-size: 0.8rem; opacity: 0.7; margin-top: 0.3rem; }
+  .result-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .btn-white { background: #fff; color: var(--accent); border: none; padding: 0.65rem 1.5rem; border-radius: 8px; font-family: 'Sarabun',sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+  .btn-ghost { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.65rem 1.5rem; border-radius: 8px; font-family: 'Sarabun',sans-serif; font-size: 0.9rem; cursor: pointer; }
+
+  /* PLANS */
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .plan-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    background: #fff;
+    position: relative;
+    transition: all 0.25s;
+  }
+  .plan-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(30,111,255,0.1); }
+  .plan-card.featured { border-color: var(--accent); border-width: 2px; }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff;
+    font-size: 0.75rem; font-weight: 500;
+    padding: 0.25rem 1rem; border-radius: 100px;
+    white-space: nowrap;
+  }
+  .plan-type { font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .plan-name { font-size: 1.3rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .plan-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .plan-price { margin-bottom: 1.5rem; }
+  .plan-price .from { font-size: 0.8rem; color: var(--text-muted); }
+  .plan-price .amount { font-family: 'Prompt',sans-serif; font-size: 2rem; font-weight: 600; }
+  .plan-price .per { font-size: 0.85rem; color: var(--text-muted); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+  .plan-features li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; }
+  .plan-features li::before { content: '✓'; color: var(--success); font-weight: 600; flex-shrink: 0; margin-top: 2px; }
+  .plan-features li.no::before { content: '×'; color: var(--border); }
+  .plan-features li.no { color: var(--text-muted); }
+  .btn-plan { width: 100%; padding: 0.75rem; border-radius: 8px; font-family: 'Sarabun',sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); background: #fff; color: var(--text); }
+  .btn-plan:hover, .plan-card.featured .btn-plan { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* COMPARE TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+  .compare-table th, .compare-table td { padding: 1rem 1.25rem; text-align: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .compare-table th { background: var(--surface); font-weight: 500; font-family: 'Prompt',sans-serif; }
+  .compare-table th:first-child, .compare-table td:first-child { text-align: left; color: var(--text-muted); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .check { color: var(--success); font-size: 1.1rem; }
+  .compare-table .cross { color: var(--border); }
+  .compare-table .highlight th { background: var(--accent-light); color: var(--accent); }
+  .th-featured { background: var(--accent) !important; color: #fff !important; border-radius: 8px 8px 0 0; }
+
+  /* QUOTE FORM */
+  .quote-section { background: var(--surface); }
+  .quote-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    max-width: 700px;
+    margin: 2.5rem auto 0;
+  }
+  .steps { display: flex; gap: 0; margin-bottom: 2.5rem; }
+  .step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; position: relative; }
+  .step::after { content: ''; position: absolute; top: 16px; left: 50%; width: 100%; height: 1px; background: var(--border); }
+  .step:last-child::after { display: none; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; z-index: 1; }
+  .step.active .step-num { background: var(--accent); color: #fff; }
+  .step.done .step-num { background: var(--success); color: #fff; }
+  .step-label { font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+  .step.active .step-label { color: var(--accent); font-weight: 500; }
+
+  /* STEP CONTENT */
+  .step-content { display: none; }
+  .step-content.active { display: block; }
+  .step-nav { display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end; }
+  .btn-next { background: var(--accent); color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-family: 'Sarabun',sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+  .btn-back { background: #fff; color: var(--text-muted); border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 8px; font-family: 'Sarabun',sans-serif; font-size: 0.95rem; cursor: pointer; }
+
+  /* PLAN PICKER */
+  .plan-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+  .plan-option {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem 1.25rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .plan-option:hover { border-color: var(--accent); background: var(--accent-light); }
+  .plan-option input[type=radio] { accent-color: var(--accent); width: 16px; height: 16px; }
+  .plan-option-info strong { display: block; font-size: 0.95rem; }
+  .plan-option-info small { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* SUCCESS */
+  .success-state { text-align: center; padding: 2rem 0; }
+  .success-icon { width: 64px; height: 64px; background: #DCFCE7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.8rem; }
+  .success-state h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .success-state p { color: var(--text-muted); font-size: 0.95rem; }
+  .ticket-num { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1.5rem; display: inline-block; margin: 1rem 0; font-family: 'Prompt',sans-serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 1px; }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .feature-item { display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature-icon { width: 48px; height: 48px; background: var(--accent-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .feature-item h4 { font-size: 1rem; font-weight: 500; }
+  .feature-item p { font-size: 0.88rem; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer .logo { color: rgba(255,255,255,0.9); margin-bottom: 1rem; display: block; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--primary); color: #fff;
+    padding: 1rem 1.5rem; border-radius: 12px;
+    font-size: 0.9rem; z-index: 999;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 320px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-title { font-weight: 500; margin-bottom: 0.25rem; }
+  .toast-msg { font-size: 0.82rem; opacity: 0.75; }
+
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .plan-picker { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .hero { padding: 4rem 1.5rem; }
+    section { padding: 3.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Shield<span>Auto</span></div>
+  <ul class="nav-links">
+    <li><a href="#calculator">คำนวณเบี้ย</a></li>
+    <li><a href="#plans">แผนประกัน</a></li>
+    <li><a href="#compare">เปรียบเทียบ</a></li>
+    <li><a href="#quote">ขอใบเสนอราคา</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">เริ่มต้นทันที</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🛡️ ประกันรถยนต์ออนไลน์ อนุมัติเร็ว</div>
+  <h1>ความคุ้มครองที่ดีที่สุด<br>ในราคาที่ใช่สำหรับคุณ</h1>
+  <p>เปรียบเทียบแผนประกันรถยนต์กว่า 20 บริษัท คำนวณเบี้ยทันที สมัครง่าย รับกรมธรรม์ภายใน 24 ชั่วโมง</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">คำนวณเบี้ยประกัน</button>
+    <button class="btn-outline" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">ดูแผนประกัน</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50,000+</div><div class="stat-label">ลูกค้าที่ไว้วางใจ</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">บริษัทประกันชั้นนำ</div></div>
+    <div class="stat"><div class="stat-num">24 ชม.</div><div class="stat-label">รับกรมธรรม์</div></div>
+    <div class="stat"><div class="stat-num">4.9 ★</div><div class="stat-label">คะแนนรีวิว</div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="section-label">ทำไมต้องเลือกเรา</div>
+    <div class="section-title">ครบ ง่าย เชื่อถือได้</div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <h4>อนุมัติเร็ว ไม่ต้องรอนาน</h4>
+        <p>ระบบตรวจสอบอัตโนมัติ อนุมัติภายใน 15 นาที รับกรมธรรม์ดิจิทัลทันที</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💰</div>
+        <h4>ราคาดีที่สุดรับประกัน</h4>
+        <p>เปรียบเทียบราคาจาก 20+ บริษัทในคลิกเดียว ได้ราคาต่ำสุดเสมอ</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <h4>ความคุ้มครองครบวงจร</h4>
+        <p>ตั้งแต่ประกันชั้น 1 ถึงชั้น 3+ พร้อมความคุ้มครองพิเศษเพิ่มเติม</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📞</div>
+        <h4>ทีมผู้เชี่ยวชาญพร้อมช่วยเหลือ</h4>
+        <p>ให้คำปรึกษาฟรี 24/7 ผ่านโทรศัพท์ แชท และอีเมล</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-label">เครื่องมือคำนวณ</div>
+    <div class="section-title">คำนวณเบี้ยประกันรถยนต์</div>
+    <p class="section-sub">กรอกข้อมูลรถและรับราคาเบื้องต้นทันที ไม่มีค่าใช้จ่าย</p>
+    <div class="calc-card" style="margin-top: 2.5rem;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ยี่ห้อรถ</label>
+          <select id="calc-brand">
+            <option value="">-- เลือกยี่ห้อ --</option>
+            <option>Toyota</option><option>Honda</option><option>Isuzu</option>
+            <option>Mitsubishi</option><option>Ford</option><option>Mazda</option>
+            <option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>รุ่นรถ</label>
+          <input type="text" id="calc-model" placeholder="เช่น Civic, Hilux, CX-5">
+        </div>
+        <div class="form-group">
+          <label>ปีจดทะเบียน</label>
+          <select id="calc-year">
+            <option value="">-- เลือกปี --</option>
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>2019</option>
+            <option>2018</option><option>2017</option><option>2016 หรือก่อนหน้า</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ประเภทการใช้งาน</label>
+          <select id="calc-usage">
+            <option>ส่วนตัว</option>
+            <option>รับจ้าง/แท็กซี่</option>
+            <option>พาณิชย์</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ประเภทประกันที่ต้องการ</label>
+          <select id="calc-type">
+            <option value="1">ชั้น 1 (คุ้มครองสูงสุด)</option>
+            <option value="2">ชั้น 2+ (คุ้มครองปานกลาง)</option>
+            <option value="3">ชั้น 3+ (ราคาประหยัด)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ทุนประกัน (บาท)</label>
+          <input type="number" id="calc-sum" placeholder="เช่น 800000" min="100000">
+        </div>
+        <div class="form-group form-full">
+          <label>อายุผู้ขับขี่หลัก</label>
+          <select id="calc-age">
+            <option>18-25 ปี</option>
+            <option>26-35 ปี</option>
+            <option>36-50 ปี</option>
+            <option>51-60 ปี</option>
+            <option>มากกว่า 60 ปี</option>
+          </select>
+        </div>
+        <div class="form-full">
+          <button class="btn-primary" style="width:100%; padding: 1rem;" onclick="calculatePremium()">คำนวณเบี้ยประกัน →</button>
+        </div>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="result-label">เบี้ยประกันโดยประมาณ (ต่อปี)</div>
+        <div class="result-price" id="result-price">฿0</div>
+        <div class="result-note" id="result-note">ราคาเริ่มต้น — ราคาจริงอาจแตกต่างตามเงื่อนไขของแต่ละบริษัท</div>
+        <div class="result-actions">
+          <button class="btn-white" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">ขอใบเสนอราคา</button>
+          <button class="btn-ghost" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">ดูแผนทั้งหมด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="container">
+    <div class="section-label">แผนประกัน</div>
+    <div class="section-title">เลือกแผนที่เหมาะกับคุณ</div>
+    <p class="section-sub">ทุกแผนรวม พ.ร.บ. และบริการช่วยเหลือฉุกเฉิน 24 ชั่วโมง</p>
+    <div class="plans-grid">
+      <!-- Plan 3+ -->
+      <div class="plan-card">
+        <div class="plan-type">ชั้น 3+</div>
+        <div class="plan-name">Essential</div>
+        <div class="plan-desc">คุ้มครองพื้นฐานครอบคลุมคู่กรณี เหมาะสำหรับรถเก่าหรืองบจำกัด</div>
+        <div class="plan-price">
+          <div class="from">เริ่มต้น</div>
+          <span class="amount">฿3,500</span>
+          <span class="per">/ปี</span>
+        </div>
+        <ul class="plan-features">
+          <li>ค่ารักษาคู่กรณีสูงสุด 5 ล้าน</li>
+          <li>ความรับผิดชอบทรัพย์สิน 1 ล้าน</li>
+          <li>อุบัติเหตุส่วนตัว 100,000</li>
+          <li class="no">ค่าซ่อมรถเรา</li>
+          <li class="no">รถยนต์สูญหาย/ไฟไหม้</li>
+        </ul>
+        <button class="btn-plan" onclick="selectPlan('ชั้น 3+ Essential')">เลือกแผนนี้</button>
+      </div>
+      <!-- Plan 2+ FEATURED -->
+      <div class="plan-card featured">
+        <div class="featured-badge">⭐ นิยมที่สุด</div>
+        <div class="plan-type">ชั้น 2+</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-desc">ความคุ้มครองที่สมดุล คุ้มค่าที่สุดสำหรับคนส่วนใหญ่</div>
+        <div class="plan-price">
+          <div class="from">เริ่มต้น</div>
+          <span class="amount">฿8,500</span>
+          <span class="per">/ปี</span>
+        </div>
+        <ul class="plan-features">
+          <li>ค่ารักษาคู่กรณีสูงสุด 10 ล้าน</li>
+          <li>ความรับผิดชอบทรัพย์สิน 3 ล้าน</li>
+          <li>อุบัติเหตุส่วนตัว 300,000</li>
+          <li>รถยนต์สูญหาย/ไฟไหม้</li>
+          <li class="no">ค่าซ่อมรถเรา (อุบัติเหตุ)</li>
+        </ul>
+        <button class="btn-plan" onclick="selectPlan('ชั้น 2+ Standard')">เลือกแผนนี้</button>
+      </div>
+      <!-- Plan 1 -->
+      <div class="plan-card">
+        <div class="plan-type">ชั้น 1</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-desc">ความคุ้มครองสูงสุด เหมาะสำหรับรถใหม่หรือรถราคาสูง</div>
+        <div class="plan-price">
+          <div class="from">เริ่มต้น</div>
+          <span class="amount">฿15,000</span>
+          <span class="per">/ปี</span>
+        </div>
+        <ul class="plan-features">
+          <li>ค่ารักษาคู่กรณีสูงสุด 30 ล้าน</li>
+          <li>ความรับผิดชอบทรัพย์สิน 5 ล้าน</li>
+          <li>อุบัติเหตุส่วนตัว 500,000</li>
+          <li>รถยนต์สูญหาย/ไฟไหม้</li>
+          <li>ค่าซ่อมรถเรา (ไม่ว่าใครผิด)</li>
+        </ul>
+        <button class="btn-plan" onclick="selectPlan('ชั้น 1 Premium')">เลือกแผนนี้</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-label">เปรียบเทียบ</div>
+    <div class="section-title">ตารางเปรียบเทียบความคุ้มครอง</div>
+    <div style="overflow-x: auto;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>รายการความคุ้มครอง</th>
+          <th>ชั้น 3+</th>
+          <th class="th-featured">ชั้น 2+</th>
+          <th>ชั้น 1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ค่ารักษาบาดเจ็บคู่กรณี</td><td>5 ล้าน</td><td>10 ล้าน</td><td>30 ล้าน</td></tr>
+        <tr><td>ความรับผิดชอบต่อทรัพย์สินคู่กรณี</td><td>1 ล้าน</td><td>3 ล้าน</td><td>5 ล้าน</td></tr>
+        <tr><td>อุบัติเหตุผู้ขับขี่/ผู้โดยสาร</td><td>100,000</td><td>300,000</td><td>500,000</td></tr>
+        <tr><td>รถยนต์สูญหาย</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>ไฟไหม้</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>ค่าซ่อมรถเรา (มีคู่กรณี)</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+        <tr><td>ค่าซ่อมรถเรา (ไม่มีคู่กรณี)</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+        <tr><td>บริการรถฉุกเฉิน 24 ชม.</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>รถทดแทนระหว่างซ่อม</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+        <tr>
+          <td><strong>ราคาเริ่มต้น/ปี</strong></td>
+          <td><strong>฿3,500</strong></td>
+          <td><strong style="color:var(--accent)">฿8,500</strong></td>
+          <td><strong>฿15,000</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="quote" class="quote-section">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-label">ขอใบเสนอราคา</div>
+      <div class="section-title">รับใบเสนอราคาฟรีภายใน 15 นาที</div>
+      <p class="section-sub" style="margin: 0 auto;">กรอกข้อมูลเพียงไม่กี่ขั้นตอน ทีมงานจะติดต่อกลับทันที</p>
+    </div>
+
+    <div class="quote-card">
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step active" id="step-ind-1">
+          <div class="step-num">1</div>
+          <div class="step-label">ข้อมูลรถ</div>
+        </div>
+        <div class="step" id="step-ind-2">
+          <div class="step-num">2</div>
+          <div class="step-label">เลือกแผน</div>
+        </div>
+        <div class="step" id="step-ind-3">
+          <div class="step-num">3</div>
+          <div class="step-label">ข้อมูลผู้สมัคร</div>
+        </div>
+        <div class="step" id="step-ind-4">
+          <div class="step-num">4</div>
+          <div class="step-label">ยืนยัน</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Car Info -->
+      <div class="step-content active" id="step-1">
+        <h3 style="font-size:1.1rem; margin-bottom:1.5rem;">ข้อมูลรถยนต์</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ยี่ห้อรถ *</label>
+            <select id="q-brand" required>
+              <option value="">-- เลือกยี่ห้อ --</option>
+              <option>Toyota</option><option>Honda</option><option>Isuzu</option>
+              <option>Mitsubishi</option><option>Ford</option><option>Mazda</option>
+              <option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>รุ่นรถ *</label>
+            <input type="text" id="q-model" placeholder="เช่น Civic 1.5 Turbo">
+          </div>
+          <div class="form-group">
+            <label>ปีจดทะเบียน *</label>
+            <select id="q-year">
+              <option value="">-- เลือกปี --</option>
+              <option>2024</option><option>2023</option><option>2022</option>
+              <option>2021</option><option>2020</option><option>2019</option>
+              <option>2018</option><option>2017</option><option>2016 หรือก่อนหน้า</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ทะเบียนรถ</label>
+            <input type="text" id="q-plate" placeholder="เช่น กข-1234">
+          </div>
+          <div class="form-group form-full">
+            <label>มูลค่ารถโดยประมาณ (บาท) *</label>
+            <input type="number" id="q-value" placeholder="เช่น 800000">
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-next" onclick="goStep(2)">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Plan -->
+      <div class="step-content" id="step-2">
+        <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">เลือกแผนประกัน</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">เลือกความคุ้มครองที่เหมาะกับความต้องการของคุณ</p>
+        <div class="plan-picker">
+          <label class="plan-option">
+            <input type="radio" name="q-plan" value="ชั้น 1 Premium" id="plan-r1">
+            <div class="plan-option-info">
+              <strong>ชั้น 1 Premium</strong>
+              <small>คุ้มครองสูงสุด • เริ่ม ฿15,000/ปี</small>
+            </div>
+          </label>
+          <label class="plan-option">
+            <input type="radio" name="q-plan" value="ชั้น 2+ Standard" id="plan-r2" checked>
+            <div class="plan-option-info">
+              <strong>ชั้น 2+ Standard ⭐</strong>
+              <small>นิยมที่สุด • เริ่ม ฿8,500/ปี</small>
+            </div>
+          </label>
+          <label class="plan-option">
+            <input type="radio" name="q-plan" value="ชั้น 3+ Essential" id="plan-r3">
+            <div class="plan-option-info">
+              <strong>ชั้น 3+ Essential</strong>
+              <small>ราคาประหยัด • เริ่ม ฿3,500/ปี</small>
+            </div>
+          </label>
+          <label class="plan-option">
+            <input type="radio" name="q-plan" value="ยังไม่แน่ใจ" id="plan-r4">
+            <div class="plan-option-info">
+              <strong>ยังไม่แน่ใจ</strong>
+              <small>ให้ทีมงานแนะนำ</small>
+            </div>
+          </label>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(1)">← กลับ</button>
+          <button class="btn-next" onclick="goStep(3)">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Personal Info -->
+      <div class="step-content" id="step-3">
+        <h3 style="font-size:1.1rem; margin-bottom:1.5rem;">ข้อมูลผู้สมัคร</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ชื่อ *</label>
+            <input type="text" id="q-fname" placeholder="ชื่อจริง">
+          </div>
+          <div class="form-group">
+            <label>นามสกุล *</label>
+            <input type="text" id="q-lname" placeholder="นามสกุล">
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์ *</label>
+            <input type="tel" id="q-phone" placeholder="08x-xxx-xxxx">
+          </div>
+          <div class="form-group">
+            <label>อีเมล *</label>
+            <input type="email" id="q-email" placeholder="example@email.com">
+          </div>
+          <div class="form-group">
+            <label>อายุผู้ขับขี่หลัก</label>
+            <select id="q-age">
+              <option>18-25 ปี</option><option>26-35 ปี</option>
+              <option>36-50 ปี</option><option>51-60 ปี</option><option>มากกว่า 60 ปี</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>เวลาที่สะดวกให้ติดต่อ</label>
+            <select id="q-time">
+              <option>ช่วงเช้า (9:00-12:00)</option>
+              <option>ช่วงบ่าย (12:00-17:00)</option>
+              <option>ช่วงเย็น (17:00-20:00)</option>
+              <option>ตลอดเวลา</option>
+            </select>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(2)">← กลับ</button>
+          <button class="btn-next" onclick="goStep(4)">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirm -->
+      <div class="step-content" id="step-4">
+        <h3 style="font-size:1.1rem; margin-bottom:1.5rem;">ตรวจสอบข้อมูลก่อนส่ง</h3>
+        <div id="summary-box" style="background:var(--surface); border-radius:10px; padding:1.25rem; font-size:0.9rem; margin-bottom:1.5rem;"></div>
+        <div class="form-group" style="margin-bottom:1.5rem;">
+          <label style="display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer;">
+            <input type="checkbox" id="q-consent" style="margin-top:3px; accent-color:var(--accent);">
+            <span style="font-size:0.85rem; color:var(--text-muted);">ข้าพเจ้ายินยอมให้ ShieldAuto เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลเพื่อวัตถุประสงค์ในการเสนอราคาประกันภัย และยินยอมให้ติดต่อกลับตามช่องทางที่ระบุ</span>
+          </label>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(3)">← กลับ</button>
+          <button class="btn-next" onclick="submitForm()" style="background:#0CAF60; min-width:160px;">✓ ส่งคำขอ</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="step-content" id="step-success">
+        <div class="success-state">
+          <div class="success-icon">✓</div>
+          <h3>ส่งคำขอสำเร็จแล้ว!</h3>
+          <p>ทีมงานจะติดต่อกลับหาคุณภายใน 15 นาที<br>พร้อมใบเสนอราคาและ PDF ส่งทางอีเมล</p>
+          <div class="ticket-num" id="ticket-num">REF-XXXXXX</div>
+          <p style="font-size:0.82rem; color:var(--text-muted);">บันทึกรหัสนี้ไว้เพื่อติดตามสถานะ</p>
+          <button class="btn-primary" style="margin-top:1.5rem;" onclick="resetForm()">ขอใบเสนอราคาใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">ShieldAuto</div>
+  <p>บริษัท ชิลด์ออโต้ จำกัด · ใบอนุญาตนายหน้าประกันภัย เลขที่ 00000</p>
+  <p style="margin-top:0.4rem; font-size:0.8rem;">© 2025 ShieldAuto. สงวนลิขสิทธิ์ทุกประการ</p>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <div class="toast-msg" id="toast-msg"></div>
+</div>
+
+<script>
+// ===== CALCULATOR =====
+function calculatePremium() {
+  const brand = document.getElementById('calc-brand').value;
+  const model = document.getElementById('calc-model').value;
+  const year = document.getElementById('calc-year').value;
+  const type = document.getElementById('calc-type').value;
+  const sum = parseFloat(document.getElementById('calc-sum').value) || 500000;
+  const age = document.getElementById('calc-age').value;
+
+  if (!brand || !year) {
+    showToast('กรุณากรอกข้อมูล', 'โปรดเลือกยี่ห้อรถและปีจดทะเบียน', 'warn');
+    return;
+  }
+
+  let base = sum * 0.02;
+  const typeMultiplier = { '1': 2.8, '2': 1.6, '3': 0.8 };
+  base *= typeMultiplier[type] || 1;
+
+  const currentYear = 2025;
+  const carYear = parseInt(year) || currentYear;
+  const age_car = currentYear - carYear;
+  if (age_car > 5) base *= 0.85;
+  if (age_car > 10) base *= 0.75;
+
+  if (age === '18-25 ปี') base *= 1.25;
+  if (age === 'มากกว่า 60 ปี') base *= 1.1;
+
+  const min = Math.round(base * 0.9 / 100) * 100;
+  const max = Math.round(base * 1.1 / 100) * 100;
+
+  document.getElementById('result-price').textContent =
+    '฿' + min.toLocaleString() + ' – ฿' + max.toLocaleString();
+
+  const typeText = { '1': 'ชั้น 1', '2': 'ชั้น 2+', '3': 'ชั้น 3+' };
+  document.getElementById('result-note').textContent =
+    'ประมาณการสำหรับ ' + brand + ' ' + model + ' ปี ' + year + ' ประกัน' + typeText[type];
+
+  document.getElementById('calc-result').classList.add('show');
+}
+
+// ===== STEPS =====
+let currentStep = 1;
+
+function goStep(n) {
+  if (n > currentStep) {
+    const valid = validateStep(currentStep);
+    if (!valid) return;
+  }
+
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.getElementById('step-ind-' + currentStep).classList.remove('active');
+  if (n > currentStep) document.getElementById('step-ind-' + currentStep).classList.add('done');
+
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  document.getElementById('step-ind-' + currentStep).classList.add('active');
+
+  if (n === 4) buildSummary();
+}
+
+function validateStep(n) {
+  if (n === 1) {
+    if (!document.getElementById('q-brand').value || !document.getElementById('q-model').value || !document.getElementById('q-year').value) {
+      showToast('กรอกข้อมูลให้ครบ', 'กรุณาเลือกยี่ห้อ รุ่น และปีรถ', 'warn');
+      return false;
+    }
+  }
+  if (n === 3) {
+    const fname = document.getElementById('q-fname').value;
+    const phone = document.getElementById('q-phone').value;
+    const email = document.getElementById('q-email').value;
+    if (!fname || !phone || !email) {
+      showToast('กรอกข้อมูลให้ครบ', 'กรุณากรอกชื่อ เบอร์โทร และอีเมล', 'warn');
+      return false;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      showToast('อีเมลไม่ถูกต้อง', 'กรุณากรอกอีเมลในรูปแบบที่ถูกต้อง', 'warn');
+      return false;
+    }
+  }
+  return true;
+}
+
+function buildSummary() {
+  const plan = document.querySelector('input[name="q-plan"]:checked')?.value || '-';
+  const box = document.getElementById('summary-box');
+  const rows = [
+    ['🚗 รถยนต์', document.getElementById('q-brand').value + ' ' + document.getElementById('q-model').value],
+    ['📅 ปีจดทะเบียน', document.getElementById('q-year').value],
+    ['🛡️ แผนที่เลือก', plan],
+    ['👤 ผู้สมัคร', document.getElementById('q-fname').value + ' ' + document.getElementById('q-lname').value],
+    ['📞 โทรศัพท์', document.getElementById('q-phone').value],
+    ['📧 อีเมล', document.getElementById('q-email').value],
+  ];
+  box.innerHTML = rows.map(r =>
+    `<div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+      <span style="color:var(--text-muted)">${r[0]}</span>
+      <span style="font-weight:500">${r[1]}</span>
+    </div>`
+  ).join('');
+}
+
+function submitForm() {
+  const consent = document.getElementById('q-consent').checked;
+  if (!consent) {
+    showToast('กรุณายอมรับข้อตกลง', 'ยินยอมให้เก็บข้อมูลก่อนส่งคำขอ', 'warn');
+    return;
+  }
+
+  const formData = {
+    brand: document.getElementById('q-brand').value,
+    model: document.getElementById('q-model').value,
+    year: document.getElementById('q-year').value,
+    plate: document.getElementById('q-plate').value,
+    value: document.getElementById('q-value').value,
+    plan: document.querySelector('input[name="q-plan"]:checked')?.value,
+    fname: document.getElementById('q-fname').value,
+    lname: document.getElementById('q-lname').value,
+    phone: document.getElementById('q-phone').value,
+    email: document.getElementById('q-email').value,
+    age: document.getElementById('q-age').value,
+    contactTime: document.getElementById('q-time').value,
+    timestamp: new Date().toLocaleString('th-TH')
+  };
+
+  // Send to Google Apps Script
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwbWo3amkfyX7dvVV9Z8c9JkA3r0qpbjWClEqAMZkNc/dev'; 
+
+  document.querySelector('#step-4 .btn-next').disabled = true;
+  document.querySelector('#step-4 .btn-next').textContent = 'กำลังส่ง...';
+
+
+  setTimeout(() => showSuccess(formData), 1200);
+}
+
+function showSuccess(data) {
+  const ref = 'REF-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+  document.getElementById('ticket-num').textContent = ref;
+
+  document.getElementById('step-4').classList.remove('active');
+  document.getElementById('step-ind-4').classList.remove('active');
+  document.getElementById('step-ind-4').classList.add('done');
+  document.getElementById('step-success').classList.add('active');
+
+  showToast('ส่งคำขอสำเร็จ! 🎉', 'เราจะติดต่อกลับภายใน 15 นาที');
+}
+
+function resetForm() {
+  currentStep = 1;
+  document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.step').forEach(el => { el.classList.remove('active','done'); });
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('step-ind-1').classList.add('active');
+  document.querySelector('#step-4 .btn-next').disabled = false;
+  document.querySelector('#step-4 .btn-next').textContent = '✓ ส่งคำขอ';
+}
+
+function selectPlan(plan) {
+  document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const radio = document.querySelector(`input[name="q-plan"][value="${plan}"]`);
+    if (radio) radio.checked = true;
+    goStep(1);
+    setTimeout(() => goStep(2), 200);
+  }, 600);
+}
+
+// ===== TOAST =====
+function showToast(title, msg, type) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg;
+  t.style.background = type === 'warn' ? '#F59E0B' : 'var(--primary)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
